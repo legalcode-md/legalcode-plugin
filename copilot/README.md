@@ -1,36 +1,44 @@
-# Legalcode for Microsoft 365 Copilot Cowork
+# Legalcode for Microsoft 365 Copilot Chat and Cowork
 
 Research primary legal sources through the hosted Legalcode MCP connection. The included
 `legalcode-mcp-guide` helps Cowork discover coverage, find authorities, verify source text,
-and present citations with official links. It covers Discover, Search, Fetch, Patent Search,
-Patent Fetch, Analyze, and Trace. Coverage and access vary by source, jurisdiction, and account.
+and present citations with official links. Copilot Chat gets a declarative agent with the
+same research workflow adapted to Microsoft's instruction limit. Both use the hosted MCP
+server's current tool schemas: Discover, Search, Fetch, Patent Search, Patent Fetch, Analyze,
+and Trace. Coverage and access vary by source, jurisdiction, and account.
 
 ## Install and connect
 
 Build the ZIP using the [repository build instructions](https://github.com/legalcode-md/legalcode-plugin/blob/main/docs/copilot-submission.md).
-Use a Microsoft 365 work account with access to Cowork and permission to install custom apps.
+Use a Microsoft 365 work account with access to the intended Copilot surface and permission
+to install custom apps. Register Microsoft authentication before creating the upload ZIP;
+the build refuses to package an unresolved OAuth registration.
 For personal testing, install Microsoft 365 Agents Toolkit and run:
 
 ```sh
 npm install -g @microsoft/m365agentstoolkit-cli
 atk auth login
-atk install --file-path ./dist/legalcode-copilot-1.0.0.zip --scope Personal
+atk install --file-path ./dist/legalcode-copilot-1.1.1.zip --scope Personal
 ```
 
 For tenant distribution, an administrator uploads the ZIP through Microsoft 365 admin center >
-Manage apps > Upload custom app > Add agent. Open Cowork > Sources & Skills > Plugins, enable
-Legalcode, and complete Legalcode sign-in when prompted. Tenant policy and feature availability
-can affect installation. Public App Store distribution requires a separate Partner Center submission.
+Manage apps > Upload custom app > Add agent. In Copilot Chat, open **Legalcode** from the Agents
+sidebar and complete Legalcode sign-in when prompted. In Cowork, open Sources & Skills > Plugins,
+enable Legalcode, and sign in when prompted. These hosts can maintain separate connections.
+Tenant policy, licensing and feature availability affect installation and use. Public App Store
+distribution requires a separate Partner Center submission.
 
-This package uses Microsoft's Cowork plugin format (manifest 1.29). The connector URL is
-`https://mcp.legalcode.md/mcp`. Cowork discovers OAuth and dynamically registers a client;
-the omitted `authorization` object enables that flow. It does not mean anonymous access.
-No credentials or Microsoft token-store placeholders are embedded in the package.
+The app manifest (1.29) bundles the Chat agent and Cowork plugin. Both connect to
+`https://mcp.legalcode.md/mcp`. Cowork uses URL-only Dynamic Client Registration (DCR).
+Chat uses the `RemoteMCPServer` action in `ai-plugin.json`, an `OAuthPluginVault` reference
+to a separately registered Microsoft OAuth configuration with PKCE, and dynamic tool discovery.
+Omitted Cowork authorization does not mean anonymous access. Credentials and unresolved
+registration placeholders must never appear in an upload ZIP.
 
-This authentication configuration targets **Copilot Cowork**. Regular Copilot Chat requires a
-separate Microsoft `OAuthPluginVault` registration and the corresponding agent configuration;
-this ZIP does not claim that compatibility. See Microsoft's
-[Cowork packaging and authentication guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development).
+The package configures both hosts; local validation alone does not prove successful sign-in
+or research in either host. Run both sets of reviewer scenarios before submission. See
+[Microsoft's Chat MCP guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-mcp-plugins)
+and [Cowork packaging guide](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development).
 
 ## Try it
 
@@ -65,6 +73,6 @@ The package requests no Microsoft Graph permissions and includes no document-upl
 executable helpers, or hooks. Account and operational records are handled under the
 [privacy policy](https://legalcode.md/privacy); this package does not promise zero retention.
 
-Published by **Fordæmi ehf.** See [terms](https://legalcode.md/terms) and
-[support](https://legalcode.md/contact). The package and guide use the [MIT license](LICENSE).
+Published as **Legalcode**, operated by **Fordæmi ehf.** See [terms](https://legalcode.md/terms) and
+[support](https://legalcode.md/contact). The package and guide use the [MIT license](../LICENSE).
 Optional skills retain their own licenses. Verify legal conclusions against the underlying sources.

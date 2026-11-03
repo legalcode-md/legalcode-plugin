@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://aka.ms/m365-agents-toolkits/v1.13/yaml.schema.json
+version: v1.13
+environmentFolderPath: ./env
+
+# Registers static OAuth authentication only. This does not install or publish the app.
+# MCP callers require AnyApp. Keep appId because the provisioning driver validates it.
+provision:
+  - uses: oauth/register
+    with:
+      name: Legalcode MCP
+      appId: 4d9bbf6d-eefd-474f-b001-5751d7bd8e42
+      applicableToApps: AnyApp
+      targetAudience: AnyTenant
+      flow: authorizationCode
+      identityProvider: Custom
+      baseUrl: https://mcp.legalcode.md/mcp
+      # Microsoft omits resource; Better Auth needs it to issue an MCP JWT.
+      authorizationUrl: https://legalcode.md/api/auth/oauth2/authorize?resource=https%3A%2F%2Fmcp.legalcode.md%2Fmcp
+      tokenUrl: https://legalcode.md/api/auth/oauth2/token
+      refreshUrl: https://legalcode.md/api/auth/oauth2/token
+      isPKCEEnabled: true
+      tokenExchangeMethodType: PostRequestBody
+      clientId: ${{LEGALCODE_OAUTH_CLIENT_ID}}
+      clientSecret: ${{SECRET_LEGALCODE_OAUTH_CLIENT_SECRET}}
+      scope: ${{LEGALCODE_OAUTH_SCOPE}}
+    writeToEnvironmentFile:
+      configurationId: LEGALCODE_MCP_AUTH_ID
+projectId: cf51d449-113f-4f5f-8b89-02b279c530eb

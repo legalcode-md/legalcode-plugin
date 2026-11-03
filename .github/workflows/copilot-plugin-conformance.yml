@@ -1,4 +1,4 @@
-name: Copilot Cowork plugin conformance
+name: Copilot Chat and Cowork conformance
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
       - "plugins/legalcode-copilot/**"
       - "plugins/legalcode-claude/skills/**"
       - "scripts/build_copilot_package.py"
+      - "scripts/test_copilot_package.py"
+      - "copilot/**"
       - "scripts/validate_claude_package.py"
       - "requirements-copilot.txt"
       - "requirements-dev.txt"
@@ -16,6 +18,8 @@ on:
       - "plugins/legalcode-copilot/**"
       - "plugins/legalcode-claude/skills/**"
       - "scripts/build_copilot_package.py"
+      - "scripts/test_copilot_package.py"
+      - "copilot/**"
       - "scripts/validate_claude_package.py"
       - "requirements-copilot.txt"
       - "requirements-dev.txt"
@@ -39,9 +43,17 @@ jobs:
             requirements-copilot.txt
       - name: Install validation dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-copilot.txt
-      - name: Validate and build Cowork package
+      - name: Validate Chat and Cowork source
+        run: python scripts/build_copilot_package.py --check
+      - name: Check release and authentication guards
+        run: python -m unittest discover -s scripts -p 'test_copilot_package.py'
+      - name: Build registered upload package
+        if: vars.LEGALCODE_MCP_AUTH_ID != ''
+        env:
+          LEGALCODE_MCP_AUTH_ID: ${{ vars.LEGALCODE_MCP_AUTH_ID }}
         run: python scripts/build_copilot_package.py
       - uses: actions/upload-artifact@v4
+        if: vars.LEGALCODE_MCP_AUTH_ID != ''
         with:
           name: legalcode-copilot-upload
           path: |

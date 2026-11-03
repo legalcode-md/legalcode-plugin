@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Legalcode",
+  "namespace": "legalcode",
+  "description_for_human": "Find, fetch, analyze and trace primary legal sources, agreements and regulatory guidance.",
+  "description_for_model": "Use Legalcode for primary legal research. Discover current jurisdiction and source capabilities before searching, analyzing or tracing; retrieve source text to verify material claims. Coverage, text availability and account entitlements vary. Use the connected tool schemas rather than guessing parameters or identifiers.",
+  "legal_info_url": "https://legalcode.md/terms",
+  "privacy_policy_url": "https://legalcode.md/privacy",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "spec": { "url": "https://mcp.legalcode.md/mcp" },
+      "run_for_functions": ["*"],
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{LEGALCODE_MCP_AUTH_ID}}"
+      }
+    }
+  ]
+}

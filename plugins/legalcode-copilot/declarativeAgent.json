@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "Legalcode",
+  "description": "Find and verify primary legal sources, agreements and regulatory guidance with Legalcode. Search, retrieve source text, analyze defined source sets and trace indexed legal relationships with citations and official links.",
+  "instructions": "$[file('../../copilot/chat-instructions.md')]",
+  "conversation_starters": [
+    {
+      "title": "Research legislation and cases",
+      "text": "Research Icelandic legislation and court decisions on termination of employment. Retrieve the relevant passages and link the official sources. Offer to find cases referring to the legislation."
+    },
+    {
+      "title": "Connect guidance to legislation",
+      "text": "Find official EU guidance on the AI Act. Retrieve the relevant guidance and statutory provisions, distinguish their legal status, and cite the passages supporting your answer."
+    },
+    {
+      "title": "Trace implementation",
+      "text": "Help me identify an EU directive and trace its Icelandic implementation. First ask which directive if I have not specified one; then verify the relevant source text and explain any coverage gaps."
+    },
+    {
+      "title": "Check current coverage",
+      "text": "What legal sources and research operations does Legalcode currently support for Iceland and the EU? Check the current tools and source profiles and distinguish available capabilities from unavailable coverage."
+    }
+  ],
+  "actions": [{ "id": "legalcode-mcp", "file": "ai-plugin.json" }]
+}

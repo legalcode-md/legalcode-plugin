@@ -1,30 +1,38 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "id": "4d9bbf6d-eefd-474f-b001-5751d7bd8e42",
   "developer": {
-    "name": "Fordæmi ehf.",
+    "name": "Legalcode",
     "websiteUrl": "https://legalcode.md",
     "privacyUrl": "https://legalcode.md/privacy",
     "termsOfUseUrl": "https://legalcode.md/terms"
   },
   "name": {
     "short": "Legalcode",
-    "full": "Legalcode for Copilot Cowork"
+    "full": "Legalcode"
   },
   "description": {
-    "short": "Primary-source legal research with verifiable citations.",
-    "full": "Research legislation, court decisions, regulatory materials, agreements, legislative history, and patents through Legalcode. The included research guide helps Copilot Cowork discover current source coverage, retrieve authorities, verify source text, and present citations with official links. Connect with your Legalcode account. Coverage and access depend on jurisdiction, source, and account. Additional document, jurisdiction, and task skills are available separately from the Legalcode skill collection."
+    "short": "Find, fetch, analyze and trace legal sources, agreements and regulatory guidance",
+    "full": "Legalcode helps lawyers, in-house teams, public-sector professionals, and researchers find and verify primary legal sources inside Microsoft 365 Copilot. Research legislation, court decisions, agreements, regulatory guidance, and parliamentary records, with source text, citations, and links to original publications.\n\nUse advanced search to narrow results by jurisdiction, source type, date, citation, court, and other available details. Fetch original source text in Markdown when available. Follow indexed links between laws, cases, citations, legislative history, and implementation. Count and compare defined sets of sources, identify trends over time, and group results by available details. Results reference the underlying primary sources and supporting material.\n\nLegalcode returns structured results for follow-up search, source retrieval, and citation. Search content is processed in memory and is not stored as a search history. Legalcode receives the tool inputs Copilot sends to answer your request.\n\nA Legalcode account is required. Free accounts include non-patent research within usage limits; no purchase is required to use the free tier. Optional Pro subscriptions add patent research and higher usage limits.\n\nCoverage and available operations vary by jurisdiction and source. Legalcode is research software, not legal advice. Verify citations and source text before relying on an answer.\n\nGet started: [create a free Legalcode account](https://legalcode.md/signup) and follow the [setup guide](https://legalcode.md/docs/install). For help, read the [documentation](https://legalcode.md/docs) or [contact support](https://legalcode.md/contact)."
   },
   "icons": {
     "color": "color.png",
     "outline": "outline.png"
   },
   "accentColor": "#000000",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "legalcode-chat",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
   "agentSkills": [
     {
-      "folder": "./skills/legalcode-mcp-guide"
+      "folder": "skills/legalcode-mcp-guide"
     }
   ],
   "agentConnectors": [

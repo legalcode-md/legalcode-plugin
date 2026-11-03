@@ -2,3 +2,6 @@
 dist/
 __pycache__/
 *.pyc
+copilot/env/.env.*
+copilot/.m365agents/
+copilot/appPackage/

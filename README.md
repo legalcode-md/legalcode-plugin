@@ -1,6 +1,6 @@
 # Legalcode Plugins
 
-This repository contains separate packages for Legalcode on OpenAI, Claude, and Microsoft 365 Copilot Cowork.
+This repository contains separate packages for Legalcode on OpenAI, Claude, and Microsoft 365 Copilot Chat and Cowork.
 
 Legalcode gives AI assistants authenticated access to primary legal sources through the hosted
 MCP endpoint:
@@ -40,24 +40,28 @@ submission portal. Reviewer credentials remain only in the portal's private fiel
 [`chatgpt-app-submission.json`](chatgpt-app-submission.json) is the checked-in worksheet for the
 listing, tool annotations, and submission test cases.
 
-## Microsoft 365 Copilot Cowork
+## Microsoft 365 Copilot Chat and Cowork
 
-The Cowork package is [`plugins/legalcode-copilot`](plugins/legalcode-copilot). It uses the
-Microsoft 365 manifest 1.29 format, one hosted MCP connector, and the same research guide as
-Claude. Optional document, jurisdiction, and task skills are linked separately.
+The Microsoft package is [`plugins/legalcode-copilot`](plugins/legalcode-copilot). One app
+combines a Copilot Chat declarative agent and authenticated MCP action with a Cowork connector
+and research guide. Both use the same hosted MCP server. Optional document, jurisdiction,
+and task skills are linked separately.
 
 ```sh
 uv run --python 3.13 --with-requirements requirements-copilot.txt \
-  python scripts/build_copilot_package.py
+  python scripts/build_copilot_package.py --check
 ```
 
-The build creates an upload ZIP, checksum, and validation report under `dist/`. GitHub Actions
-also saves these as the `legalcode-copilot-upload` artifact. See the
+The check validates locally without creating an upload ZIP. After registering Microsoft
+authentication, provide `LEGALCODE_MCP_AUTH_ID` and run without `--check` to build the ZIP,
+checksum and validation report under `dist/`. Configure the same non-secret repository variable
+to enable the GitHub Actions upload artifact. See the
 [installation guide](plugins/legalcode-copilot/README.md) and
 [package/reviewer details](docs/copilot-submission.md).
 
-Authentication uses Cowork's dynamic OAuth registration. Regular Copilot Chat requires a separate
-Microsoft OAuth vault registration and agent configuration; this package targets Cowork.
+Cowork uses automatic dynamic OAuth registration. Chat uses a separately registered Microsoft
+OAuth vault reference and embedded agent instructions. Both host sign-in and research flows
+must pass live tests before the package is submitted.
 
 ## Validate
 
