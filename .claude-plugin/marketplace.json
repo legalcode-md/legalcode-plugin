@@ -10,7 +10,7 @@
     {
       "name": "legalcode",
       "description": "Primary-source legal research through the hosted Legalcode MCP connection and research guide.",
-      "version": "1.4.0",
+      "version": "1.4.2",
       "author": {
         "name": "Fordæmi ehf.",
         "url": "https://legalcode.md"

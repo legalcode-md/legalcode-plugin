@@ -23,6 +23,37 @@
       }
     },
     {
+      "name": "discover_query_syntax",
+      "tool": "legalcode_discover",
+      "input": {
+        "mode": "query_syntax"
+      }
+    },
+    {
+      "name": "search_boolean_is",
+      "tool": "legalcode_search",
+      "input": {
+        "jurisdiction": "IS",
+        "sourceTypes": [
+          "case"
+        ],
+        "mode": "keyword",
+        "q": "(persónuvernd OR friðhelgi) AND skaðabætur"
+      }
+    },
+    {
+      "name": "search_boolean_eu",
+      "tool": "legalcode_search",
+      "input": {
+        "jurisdiction": "EU",
+        "sourceTypes": [
+          "law"
+        ],
+        "mode": "keyword",
+        "q": "(\"personal data\" OR GDPR) AND consent NOT employment"
+      }
+    },
+    {
       "name": "search_exact_law",
       "tool": "legalcode_search",
       "input": {

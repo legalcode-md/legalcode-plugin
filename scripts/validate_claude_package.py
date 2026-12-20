@@ -15,7 +15,7 @@ PACKAGE = ROOT / "plugins/legalcode-claude"
 SKILLS = {"legalcode-mcp-guide"}
 EXPECTED_FILES = {
     ".claude-plugin/plugin.json", ".mcp.json", "README.md", "LICENSE",
-    "assets/legalcode-directory-256.png", "skills/legalcode-mcp-guide/LICENSE",
+    "assets/legalcode-directory-512.png", "skills/legalcode-mcp-guide/LICENSE",
     "skills/legalcode-mcp-guide/SKILL.md",
     "skills/legalcode-mcp-guide/references/tool-examples.json",
 }

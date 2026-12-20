@@ -49,8 +49,20 @@ as unavailable in this connection. Package instructions cannot enable an unappro
 
 1. Use an exact identifier or identifier filter when the authority is known.
 2. Add structured filters advertised by Discover when the requested scope is known.
-3. Use phrase mode when every meaningful term must occur together.
-4. Use source-language keyword text for open-ended topic discovery.
+3. For topic searches, omit `mode` or use `keyword`. Group synonyms, abbreviations and
+   alternative legal terms with `OR`. Join required concepts with `AND`. Adjacent terms imply AND.
+4. Quote phrases inside keyword queries. Exclude terms with `NOT` or `-term` and keep at least
+   one positive term. In `phrase` and `exact` modes, operator words are literal.
+
+Parentheses override the default order of NOT, then AND, then OR. Write `x AND (y OR z)` to
+require x in every match. Without parentheses, `x AND y OR z` also matches z alone.
+
+- Icelandic cases — `(persónuvernd OR friðhelgi) AND skaðabætur`
+- EU law — `("personal data" OR GDPR) AND consent NOT employment`
+
+Check `legalcode_discover({ mode: "query_syntax" })` for current syntax. Analyze accepts only
+flat AND or flat OR queries without grouping or exclusions. Do not silently simplify a grouped
+Search query to produce a count.
 
 Free text never creates jurisdiction, source-type, court, date, or other structured constraints.
 Put those in explicit parameters. If a filter is rejected, correct it through Discover rather than

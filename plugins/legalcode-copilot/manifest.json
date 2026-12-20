@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "id": "4d9bbf6d-eefd-474f-b001-5751d7bd8e42",
   "developer": {
     "name": "Legalcode",
