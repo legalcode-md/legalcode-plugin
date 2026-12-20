@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "legalcode",
   "displayName": "Legalcode",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Research primary legal sources with verified citations, exact source identities, aggregate analysis, and legal relationship tracing.",
   "author": {
     "name": "Fordæmi ehf.",

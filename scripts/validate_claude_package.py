@@ -91,7 +91,11 @@ def main() -> None:
     entry = next(p for p in marketplace["plugins"] if p["name"] == manifest["name"])
     assert entry["version"] == manifest["version"] and entry["source"] == "./plugins/legalcode-claude"
     mcp = json.loads((PACKAGE / ".mcp.json").read_text())
-    assert mcp["mcpServers"]["legalcode"]["url"] == "https://mcp.legalcode.md/mcp"
+    # Claude Directory rejects extra server fields such as oauth_resource.
+    assert mcp["mcpServers"]["legalcode"] == {
+        "type": "http",
+        "url": "https://mcp.legalcode.md/mcp",
+    }
     print("Claude package passed: 1 MCP guide, 7 tools, 8 files, no executable helpers.")
 
 
