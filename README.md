@@ -84,8 +84,8 @@ uv run --python 3.13 --with-requirements requirements-dev.txt \
 
 The archive, checksum and validation report are written under `dist/`. Upload the archive to the
 existing Legalcode plugin. Hosted MCP tool approval is handled separately from package uploads.
-The GitHub Actions conformance workflow builds the same package and saves it as the
-`legalcode-openai-upload` artifact. Claude and OpenAI release independently and validate their own
+Run the OpenAI build and validation manually before uploading.
+Claude and OpenAI release independently and validate their own
 skill inventories and tool contracts. Both retain the same hosted MCP connection.
 
 ## Licenses
