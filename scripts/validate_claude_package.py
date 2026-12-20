@@ -15,7 +15,7 @@ PACKAGE = ROOT / "plugins/legalcode-claude"
 SKILLS = {"legalcode-mcp-guide"}
 EXPECTED_FILES = {
     ".claude-plugin/plugin.json", ".mcp.json", "README.md", "LICENSE",
-    "assets/legalcode-directory-512.png", "skills/legalcode-mcp-guide/LICENSE",
+    "skills/legalcode-mcp-guide/LICENSE",
     "skills/legalcode-mcp-guide/SKILL.md",
     "skills/legalcode-mcp-guide/references/tool-examples.json",
 }
@@ -84,8 +84,8 @@ def main() -> None:
         assert "https://github.com/legalcode-md/skills" in text
         assert "skills/jurisdictions" in text and "CATALOG.md" in text
     manifest = json.loads((PACKAGE / ".claude-plugin/plugin.json").read_text())
-    assert (PACKAGE / manifest["icon"]).is_file()
-    assert manifest["privacyPolicyUrl"] == "https://legalcode.md/privacy"
+    # The directory manages these fields separately from Claude Code.
+    assert not ({"icon", "privacyPolicyUrl"} & manifest.keys())
     assert "https://legalcode.md/privacy" in (PACKAGE / "README.md").read_text()
     marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
     entry = next(p for p in marketplace["plugins"] if p["name"] == manifest["name"])
@@ -96,7 +96,7 @@ def main() -> None:
         "type": "http",
         "url": "https://mcp.legalcode.md/mcp",
     }
-    print("Claude package passed: 1 MCP guide, 7 tools, 8 files, no executable helpers.")
+    print(f"Claude package passed: 1 MCP guide, {len(TOOLS)} tools, {len(files)} files, no executable helpers.")
 
 
 if __name__ == "__main__":

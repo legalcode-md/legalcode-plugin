@@ -1,6 +1,6 @@
 # Claude Plugin Directory submission
 
-Updated 2026-10-15 for Claude package **1.4.0**.
+Updated 2026-12-20 for Claude package **1.4.4**.
 
 ## Source step
 
@@ -17,6 +17,14 @@ Existing submissions and reviewer feedback are available at https://claude.ai/di
 
 Official instructions: https://claude.com/docs/plugins/submit and
 https://claude.com/docs/plugins/pre-submission-checklist.
+
+## Directory icon and privacy link
+
+Manage the icon and privacy URL on the existing submission’s Listing tab. Use
+[the 512 × 512 PNG](claude-directory-icon.png) under Icon → Replace if an upload expires.
+Check for approval separately from the plugin version. The directory rejected the changed
+bundled PNG in 1.4.3, so keep the upload outside the plugin folder. Confirm the listing
+shows https://legalcode.md/privacy after publication. The README also links to the policy.
 
 ## Listing copy
 
@@ -55,5 +63,5 @@ its separate update. Each package's tests enforce its own inventory and guide co
 The hosted endpoint is shared. Do not use the retired CLI repository as this submission's source.
 
 The Claude package contains one guide skill, its call examples and license, the hosted MCP
-configuration, listing metadata, README, and icon. It contains no executable helpers or extra
+configuration, manifest and README. It contains no executable helpers or extra
 workflow packages. Additional skill links remain references for separate installation.

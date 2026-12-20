@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "legalcode",
   "displayName": "Legalcode",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Research primary legal sources with verified citations, exact source identities, aggregate analysis, and legal relationship tracing.",
   "author": {
     "name": "Fordæmi ehf.",
@@ -18,7 +18,5 @@
     "primary-sources",
     "case-law",
     "legislation"
-  ],
-  "icon": "./assets/legalcode-directory-512.png",
-  "privacyPolicyUrl": "https://legalcode.md/privacy"
+  ]
 }
